@@ -75,6 +75,19 @@ class HealthView(APIView):
         return Response({"status": "ok", "service": "warehouse-api"})
 
 
+class PingView(APIView):
+    """Lightweight unauthenticated keep-alive endpoint supporting GET and HEAD."""
+
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def get(self, request):
+        return Response({"message": "pong"})
+
+    def head(self, request):
+        return Response(status=status.HTTP_200_OK)
+
+
 class WarehouseStateView(APIView):
     """Returns full 5x5 warehouse state, occupancy counts, and shuttle summary."""
 

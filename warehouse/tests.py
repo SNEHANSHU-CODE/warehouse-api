@@ -40,6 +40,14 @@ class WarehouseSystemTests(TestCase):
         self.assertEqual(res.status_code, status.HTTP_200_OK)
         self.assertEqual(res.data["status"], "ok")
 
+    def test_ping_endpoint_supports_get_and_head_unauthenticated(self):
+        get_res = self.client.get("/api/ping")
+        self.assertEqual(get_res.status_code, status.HTTP_200_OK)
+        self.assertEqual(get_res.data, {"message": "pong"})
+
+        head_res = self.client.head("/api/ping")
+        self.assertEqual(head_res.status_code, status.HTTP_200_OK)
+
     def test_seed_demo_is_idempotent_and_preserves_custom_data(self):
         self.assertEqual(StorageLocation.objects.count(), 25)
         self.assertEqual(Pallet.objects.count(), 9)
